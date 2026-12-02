@@ -10,6 +10,8 @@ dependencies = [
     "langchain-ollama>=0.1.0",
     "python-dotenv>=1.0.0",
     "langchain-classic>=1.0.8",
+    "dotenv>=0.9.9",
+    "langchain-tavily>=0.2.18",
 ]
 
 [project.optional-dependencies]
