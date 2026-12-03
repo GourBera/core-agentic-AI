@@ -12,6 +12,8 @@ LANGCHAIN_PROJECT=financial-dashboard
 LANGCHAIN_ENDPOINT=https://apac.smith.langchain.com
 ```
 
+⚠️ **Never commit your actual API key to version control!**
+
 ### Key Configuration
 - **Region**: APAC (Asia-Pacific)
 - **Project**: financial-dashboard
