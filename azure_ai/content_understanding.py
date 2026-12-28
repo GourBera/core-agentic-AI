@@ -115,21 +115,21 @@ credential = AzureKeyCredential(os.environ["CONTENT_UNDERSTANDING_API_KEY"])
 
 cuc = ContentUnderstandingClient(endpoint=endpoint, credential=credential)
     
-with open("invoice.pdf", "rb") as file:
-    poller = cuc.begin_analyze_binary(
-        analyzer_id="prebuilt-document",
-        binary_input=file.read(),
-        content_type="application/pdf"
-    )
-    result: AnalysisResult = poller.result()
-print(json.dumps(result.as_dict(), indent=2, cls=AzureJSONEncoder))
+# with open("wordpress-pdf-invoice-plugin-sample.pdf", "rb") as file:
+#     poller = cuc.begin_analyze_binary(
+#         analyzer_id="prebuilt-document",
+#         binary_input=file.read(),
+#         content_type="application/pdf"
+#     )
+#     result: AnalysisResult = poller.result()
+# print(json.dumps(result.as_dict(), indent=2, cls=AzureJSONEncoder))
 
 poller = cuc.begin_analyze(
     analyzer_id="prebuilt-document",
-    inputs=[AnalysisInput(url="https://example.com/invoice.pdf")],
+    inputs=[AnalysisInput(url="https://slicedinvoices.com/pdf/wordpress-pdf-invoice-plugin-sample.pdf")],
 )
 result: AnalysisResult = poller.result()
 print(json.dumps(result.as_dict(), indent=2, cls=AzureJSONEncoder))
 
-for analyzer in cuc.list_analyzers():
-    print(f"{analyzer.analyzer_id}: {analyzer.description}")
+# for analyzer in cuc.list_analyzers():
+#     print(f"{analyzer.analyzer_id}: {analyzer.description}")
