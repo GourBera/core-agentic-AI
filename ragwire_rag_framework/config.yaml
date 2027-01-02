@@ -1,0 +1,43 @@
+# Which file types to pick up when scanning a directory
+loader:
+  extensions: [".pdf", ".docx", ".xlsx", ".pptx", ".txt", ".md"]
+
+# How documents are cut into chunks
+splitter:
+  chunk_size: 10000
+  chunk_overlap: 2000
+  strategy: "markdown"   # "markdown", "recursive" or "page"
+  # "page" stores exactly one chunk per PDF page / PPTX slide and adds
+  # page_number to every chunk; chunk_size and chunk_overlap then no longer
+  # apply. Text files split on page_marker (default "<!-- pagebreak -->").
+
+# Turns chunks into vectors
+embeddings:
+  provider: "ollama"
+  model: "nomic-embed-text"
+  base_url: "http://localhost:11434"
+
+# Reads each document and extracts metadata. Required.
+llm:
+  provider: "ollama"
+  model: "qwen3.5:9b"
+  base_url: "http://localhost:11434"
+  num_ctx: 65536         # Optional. Raise if your chunks are large.
+
+# Where the vectors live
+vectorstore:
+  url: "http://localhost:6333"
+  collection_name: "my_docs"
+  use_sparse: true       # Hybrid search. Needs fastembed.
+  force_recreate: false  # true wipes the collection on startup. Leave false.
+
+# How documents come back out
+retriever:
+  search_type: "hybrid"  # "similarity", "mmr" or "hybrid"
+  top_k: 5
+  auto_filter: false     # true lets the LLM derive metadata filters per query
+
+logging:
+  level: "INFO"
+  console_output: true
+  colored: true

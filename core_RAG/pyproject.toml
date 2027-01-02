@@ -1,27 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
 name = "core-rag-pinecone"
 version = "0.1.0"
 description = "RAG pipeline with Pinecone vector database"
 requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "GourBera", email = "your-email@example.com"}
+]
 
 dependencies = [
-    # Pinecone Vector Database (latest - renamed from pinecone-client)
-    "pinecone>=4.0.0",
-    
-    # Data Processing
-    "pandas>=2.2.0",
-    
-    # Embeddings & LLM
-    "sentence-transformers>=3.0.0",
-    "ollama>=0.0.8",
-    
-    # LangChain
-    "langchain>=0.1.0",
-    "langchain-community>=0.0.10",
-    
+    # Azure AI Services
+    "azure-ai-contentunderstanding",
+    "azure-cognitiveservices-speech>=1.53.2",
+    "azure-identity",
     # Utilities
-    "pydantic>=2.0.0",
-    "pydantic-settings>=2.0.0",
-    "requests>=2.31.0",
-    "python-dotenv>=1.0.0",
+    "python-dotenv",
+    "requests",
+    "pymupdf (>=2.3,<3.0)",
+    "pdfplumber (>=0.11.11,<0.12.0)",
+    "ragwire>=1.6.1",
 ]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "black",
+    "ruff",
+    "mypy",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[tool.mypy]
+python_version = "3.11"
